@@ -1,6 +1,6 @@
 [package]
 name = "voice-relay"
-version = "0.2.1"
+version = "0.2.2"
 edition = "2021"
 description = "Relays live calls to digital radios: an MMDVM-compatible network master that hotspots and repeaters log into, with a roster of talkgroups they pick from. Carries them as DMR today."
 license = "GPL-3.0-or-later"
