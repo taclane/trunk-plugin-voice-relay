@@ -381,7 +381,7 @@ impl Bridge {
     }
 
     /// A burst from a peer's radio. Its first packet subscribes the slot to
-    /// its talkgroup (`known`: talkgroups on the roster); 4000 drops it.
+    /// its talkgroup (`known`: a group or a relayed system's talkgroup); 4000 drops it.
     pub fn keyed(&mut self, peer: u32, d: &Dmrd, known: impl Fn(u32) -> bool) -> Option<String> {
         if d.private || self.keyed.get(&(peer, d.slot)) == Some(&d.stream) {
             return None;
@@ -394,7 +394,7 @@ impl Bridge {
             s.dynamic = Some((d.dst, Instant::now()));
             Some(format!("{peer} TS{} keyed {} (from {})", d.slot, d.dst, d.src))
         } else {
-            Some(format!("{peer} TS{} keyed {}: not on the roster", d.slot, d.dst))
+            Some(format!("{peer} TS{} keyed {}: no group or relayed talkgroup", d.slot, d.dst))
         };
         if let Some(t) = &said {
             self.note(t.clone());

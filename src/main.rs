@@ -262,9 +262,10 @@ impl Shared {
         Ok(())
     }
 
-    /// Whether a talkgroup keyed from a radio is one to subscribe to.
-    pub fn knows(&self, dmr: u32) -> bool {
-        self.bridge.lock().unwrap().groups.contains_key(&dmr) || self.roster.lock().unwrap().knows(dmr)
+    /// Whether a talkgroup keyed from a radio is one to subscribe to: a group, or a relayed system's
+    /// talkgroup (heard yet or not).
+    pub fn linkable(&self, dmr: u32) -> bool {
+        self.bridge.lock().unwrap().groups.contains_key(&dmr) || self.roster.lock().unwrap().linkable(dmr)
     }
 
     /// The page's choice for a peer's slots, into the bridge.
@@ -695,7 +696,7 @@ fn spawn_net(shared: Arc<Shared>, sock: std::net::UdpSocket, host: Host) -> std:
                     b.note(format!("{id} options: {o}"));
                 }
                 Some(FromPeer::Dmrd(id, d)) => {
-                    let known = shared.knows(d.dst);
+                    let known = shared.linkable(d.dst);
                     shared.bridge.lock().unwrap().keyed(id, &d, |_| known);
                 }
                 Some(FromPeer::Closed(id)) => {

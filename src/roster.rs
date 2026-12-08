@@ -132,6 +132,23 @@ impl Roster {
         self.tgs.contains_key(&dmr)
     }
 
+    /// The system and talkgroup a DMR talkgroup stands for, heard yet or not:
+    /// the nearest base below it, within what that kind of system numbers.
+    pub fn talkgroup_of(&self, dmr: u32) -> Option<(&str, u32)> {
+        let (system, base) = self.bases.iter().filter(|(_, b)| **b < dmr).max_by_key(|(_, b)| **b)?;
+        let tg = dmr - base;
+        let most = match self.kinds.get(system).map(String::as_str) {
+            Some("dmr" | "tetra") => 0xFF_FFFF,
+            _ => 0xFFFF,
+        };
+        (tg <= most).then_some((system.as_str(), tg))
+    }
+
+    /// A radio can link to it: a talkgroup heard, or one a relayed system could carry.
+    pub fn linkable(&self, dmr: u32) -> bool {
+        self.knows(dmr) || self.talkgroup_of(dmr).is_some()
+    }
+
     pub fn playable(&self, voice: &str) -> bool {
         match voice {
             "Phase 2" | "DMR" | "NXDN" => true,
@@ -291,5 +308,29 @@ impl Roster {
             s += &format!("{n},{},Private Call,{}\n", clean(&u.name), u.id);
         }
         s
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn roster() -> Roster {
+        let bases = BTreeMap::from([("p25".to_string(), 100_000), ("dmr".to_string(), 200_000)]);
+        let kinds = BTreeMap::from([("p25".to_string(), "p25".to_string()), ("dmr".to_string(), "dmr".to_string())]);
+        Roster::load(PathBuf::from("/nonexistent/roster.json"), bases, kinds, false)
+    }
+
+    #[test]
+    fn an_unheard_talkgroup_links() {
+        let r = roster();
+        assert!(r.tgs.is_empty());
+        assert_eq!(r.talkgroup_of(101_234), Some(("p25", 1234)));
+        assert!(r.linkable(101_234));
+        assert_eq!(r.talkgroup_of(265_535), Some(("dmr", 65_535)));
+        // Below every base, a base itself, past what P25 numbers: no talkgroup.
+        assert!(!r.linkable(4321));
+        assert!(!r.linkable(100_000));
+        assert_eq!(r.talkgroup_of(165_536), None);
     }
 }

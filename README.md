@@ -54,8 +54,8 @@ A slot plays the talkgroups chosen for it in any of three ways:
 
 - **On the page:** kept across restarts.
 - **In the hotspot's options:** `TS1=108703,108704;TS2=226121`.
-- **Keyed up from a radio:** a short PTT on the talkgroup. It lasts 15 minutes
-  without a call, and TG 4000 drops it.
+- **Keyed up from a radio:** a short PTT on the talkgroup, whether or not it has been heard
+  yet. It lasts 15 minutes without a call, and TG 4000 drops it.
 
 **Groups** play many talkgroups on one slot, as one talkgroup ID:
 

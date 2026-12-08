@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.2]
+
+- A talkgroup keyed from a radio links whether or not it has been heard in this run: a group, a talkgroup
+  heard, or one a relayed system could carry (its base plus the number, within what that kind of system numbers).
+
 ## [0.1.0]
 
 - First release: an MMDVM-compatible network master that puts Trunk Recorder Pro's calls on
