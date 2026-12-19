@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.3.0]
+
+- Built for Trunk Recorder Pro v0.8.1 (plugin API 2), which it needs: each concluded call is reported on by what
+  `call_concluded` returns, so a call is never left unreported.
+
 ## [0.2.2]
 
 - A talkgroup keyed from a radio links whether or not it has been heard in this run: a group, a talkgroup
