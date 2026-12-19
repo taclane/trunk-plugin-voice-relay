@@ -30,7 +30,7 @@ use std::time::{Duration, Instant};
 
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
-use trunk_recorder_plugin::{format, CallInfo, Codec, ConcludedCall, Host, Manifest, Outcome, Plugin, Setup, State, Topic, VoiceChunk};
+use trunk_recorder_plugin::{format, CallInfo, Codec, ConcludedCall, Host, Manifest, Outcome, Plugin, Report, Setup, State, Topic, VoiceChunk};
 
 use bridge::{Bridge, Feed, FeedKey, PeerSlots, TICK};
 use mmdvm::{FromPeer, Master};
@@ -523,13 +523,14 @@ impl Plugin for VoiceRelay {
         feed.push(v.unit, &unit_name, frames);
     }
 
-    fn call_concluded(&mut self, k: ConcludedCall) {
-        match self.replay(&k) {
-            Ok(Some(msg)) => self.host.call_result(&k.path, Outcome::Ok, msg, ""),
-            Ok(None) => self.host.call_result(&k.path, Outcome::Skipped, "", ""),
-            Err(e) => self.host.call_result(&k.path, Outcome::Skipped, e, ""),
-        }
+    fn call_concluded(&mut self, k: ConcludedCall) -> Report {
+        let report = match self.replay(&k) {
+            Ok(Some(msg)) => Report::Now { outcome: Outcome::Ok, message: msg, url: String::new() },
+            Ok(None) => Report::skipped("not relayed"),
+            Err(e) => Report::skipped(e),
+        };
         self.housekeeping();
+        report
     }
 
     fn shutdown(&mut self, _grace: Duration) {

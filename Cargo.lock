@@ -457,8 +457,8 @@ dependencies = [
 
 [[package]]
 name = "trunk-core"
-version = "0.6.2"
-source = "git+https://github.com/TrunkRecorder/trunk-recorder-pro?rev=55af37936a09#55af37936a09e23e896405f333fc6f299bf7009e"
+version = "0.8.1"
+source = "git+https://github.com/TrunkRecorder/trunk-recorder-pro?tag=v0.8.1#643d5ae2abf0bce6a965f651b32ed70334e9d1f5"
 dependencies = [
  "aes",
  "des",
@@ -473,8 +473,8 @@ dependencies = [
 
 [[package]]
 name = "trunk-recorder-plugin"
-version = "0.21.0"
-source = "git+https://github.com/TrunkRecorder/trunk-recorder-pro?rev=55af37936a09#55af37936a09e23e896405f333fc6f299bf7009e"
+version = "0.24.0"
+source = "git+https://github.com/TrunkRecorder/trunk-recorder-pro?tag=v0.8.1#643d5ae2abf0bce6a965f651b32ed70334e9d1f5"
 dependencies = [
  "schemars",
  "serde",
@@ -501,7 +501,7 @@ checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
 
 [[package]]
 name = "voice-relay"
-version = "0.2.2"
+version = "0.3.0"
 dependencies = [
  "schemars",
  "serde",
